@@ -1,0 +1,963 @@
+--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 16.9 (Ubuntu 16.9-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 17.5 (Ubuntu 17.5-1.pgdg24.04+1)
+
+-- Started on 2025-06-20 04:54:24 +07
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 223 (class 1259 OID 16703)
+-- Name: accesslog; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.accesslog (
+    log_id integer NOT NULL,
+    doctor_id integer NOT NULL,
+    card_id integer NOT NULL,
+    access_time timestamp without time zone NOT NULL,
+    access_type character varying(20) NOT NULL
+);
+
+
+ALTER TABLE public.accesslog OWNER TO postgres;
+
+--
+-- TOC entry 222 (class 1259 OID 16702)
+-- Name: accesslog_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.accesslog_log_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.accesslog_log_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3552 (class 0 OID 0)
+-- Dependencies: 222
+-- Name: accesslog_log_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.accesslog_log_id_seq OWNED BY public.accesslog.log_id;
+
+
+--
+-- TOC entry 233 (class 1259 OID 16777)
+-- Name: associationstaff; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.associationstaff (
+    event_id integer NOT NULL,
+    staff_id integer NOT NULL
+);
+
+
+ALTER TABLE public.associationstaff OWNER TO postgres;
+
+--
+-- TOC entry 232 (class 1259 OID 16762)
+-- Name: associationvisitors; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.associationvisitors (
+    event_id integer NOT NULL,
+    visitor_id integer NOT NULL
+);
+
+
+ALTER TABLE public.associationvisitors OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 16687)
+-- Name: doctorpatient; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.doctorpatient (
+    doctor_id integer NOT NULL,
+    patient_id integer NOT NULL
+);
+
+
+ALTER TABLE public.doctorpatient OWNER TO postgres;
+
+--
+-- TOC entry 220 (class 1259 OID 16676)
+-- Name: medicalcard; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.medicalcard (
+    card_id integer NOT NULL,
+    patient_id integer NOT NULL,
+    diagnosis character varying(200) NOT NULL,
+    treatment_plan character varying(200) NOT NULL,
+    created_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+ALTER TABLE public.medicalcard OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 16675)
+-- Name: medicalcard_card_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.medicalcard_card_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.medicalcard_card_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3553 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: medicalcard_card_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.medicalcard_card_id_seq OWNED BY public.medicalcard.card_id;
+
+
+--
+-- TOC entry 225 (class 1259 OID 16720)
+-- Name: medicalevent; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.medicalevent (
+    event_id integer NOT NULL,
+    name character varying(30) NOT NULL,
+    date_start timestamp without time zone NOT NULL,
+    date_end timestamp without time zone NOT NULL,
+    description character varying(200) NOT NULL,
+    location character varying(100) NOT NULL
+);
+
+
+ALTER TABLE public.medicalevent OWNER TO postgres;
+
+--
+-- TOC entry 224 (class 1259 OID 16719)
+-- Name: medicalevent_event_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.medicalevent_event_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.medicalevent_event_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3554 (class 0 OID 0)
+-- Dependencies: 224
+-- Name: medicalevent_event_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.medicalevent_event_id_seq OWNED BY public.medicalevent.event_id;
+
+
+--
+-- TOC entry 218 (class 1259 OID 16669)
+-- Name: patientvisitor; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.patientvisitor (
+    visitor_id integer NOT NULL,
+    full_name character varying(100) NOT NULL,
+    phone_number character varying(30) NOT NULL,
+    is_patient boolean NOT NULL,
+    date_registration timestamp without time zone NOT NULL
+);
+
+
+ALTER TABLE public.patientvisitor OWNER TO postgres;
+
+--
+-- TOC entry 217 (class 1259 OID 16668)
+-- Name: patientvisitor_visitor_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.patientvisitor_visitor_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.patientvisitor_visitor_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3555 (class 0 OID 0)
+-- Dependencies: 217
+-- Name: patientvisitor_visitor_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.patientvisitor_visitor_id_seq OWNED BY public.patientvisitor.visitor_id;
+
+
+--
+-- TOC entry 235 (class 1259 OID 16793)
+-- Name: roles; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.roles (
+    role_id integer NOT NULL,
+    name character varying(50)
+);
+
+
+ALTER TABLE public.roles OWNER TO postgres;
+
+--
+-- TOC entry 234 (class 1259 OID 16792)
+-- Name: roles_role_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.roles_role_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.roles_role_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3556 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: roles_role_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.roles_role_id_seq OWNED BY public.roles.role_id;
+
+
+--
+-- TOC entry 229 (class 1259 OID 16734)
+-- Name: securityaction; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.securityaction (
+    action_id integer NOT NULL,
+    threatlevel_id integer NOT NULL,
+    protocol character varying(200) NOT NULL
+);
+
+
+ALTER TABLE public.securityaction OWNER TO postgres;
+
+--
+-- TOC entry 228 (class 1259 OID 16733)
+-- Name: securityaction_action_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.securityaction_action_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.securityaction_action_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3557 (class 0 OID 0)
+-- Dependencies: 228
+-- Name: securityaction_action_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.securityaction_action_id_seq OWNED BY public.securityaction.action_id;
+
+
+--
+-- TOC entry 231 (class 1259 OID 16746)
+-- Name: securityincident; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.securityincident (
+    incident_id integer NOT NULL,
+    event_id integer NOT NULL,
+    description character varying(200) NOT NULL,
+    threatlevel_id integer NOT NULL,
+    timestamp_occurred timestamp without time zone NOT NULL,
+    status character varying(20) NOT NULL,
+    timestamp_resolved timestamp without time zone
+);
+
+
+ALTER TABLE public.securityincident OWNER TO postgres;
+
+--
+-- TOC entry 230 (class 1259 OID 16745)
+-- Name: securityincident_incident_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.securityincident_incident_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.securityincident_incident_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3558 (class 0 OID 0)
+-- Dependencies: 230
+-- Name: securityincident_incident_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.securityincident_incident_id_seq OWNED BY public.securityincident.incident_id;
+
+
+--
+-- TOC entry 216 (class 1259 OID 16655)
+-- Name: staff; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.staff (
+    staff_id integer NOT NULL,
+    first_name character varying(30) NOT NULL,
+    middle_name character varying(30) NOT NULL,
+    last_name character varying(30),
+    phone_number character varying(30) NOT NULL,
+    login character varying(30) NOT NULL,
+    password character varying(100) NOT NULL,
+    role_id integer NOT NULL
+);
+
+
+ALTER TABLE public.staff OWNER TO postgres;
+
+--
+-- TOC entry 215 (class 1259 OID 16654)
+-- Name: staff_staff_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.staff_staff_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.staff_staff_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3559 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: staff_staff_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.staff_staff_id_seq OWNED BY public.staff.staff_id;
+
+
+--
+-- TOC entry 227 (class 1259 OID 16727)
+-- Name: threatlevel; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.threatlevel (
+    threatlevel_id integer NOT NULL,
+    threat_level integer NOT NULL,
+    description character varying(200) NOT NULL
+);
+
+
+ALTER TABLE public.threatlevel OWNER TO postgres;
+
+--
+-- TOC entry 226 (class 1259 OID 16726)
+-- Name: threatlevel_threatlevel_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.threatlevel_threatlevel_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.threatlevel_threatlevel_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 3560 (class 0 OID 0)
+-- Dependencies: 226
+-- Name: threatlevel_threatlevel_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.threatlevel_threatlevel_id_seq OWNED BY public.threatlevel.threatlevel_id;
+
+
+--
+-- TOC entry 3338 (class 2604 OID 16706)
+-- Name: accesslog log_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.accesslog ALTER COLUMN log_id SET DEFAULT nextval('public.accesslog_log_id_seq'::regclass);
+
+
+--
+-- TOC entry 3337 (class 2604 OID 16679)
+-- Name: medicalcard card_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.medicalcard ALTER COLUMN card_id SET DEFAULT nextval('public.medicalcard_card_id_seq'::regclass);
+
+
+--
+-- TOC entry 3339 (class 2604 OID 16723)
+-- Name: medicalevent event_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.medicalevent ALTER COLUMN event_id SET DEFAULT nextval('public.medicalevent_event_id_seq'::regclass);
+
+
+--
+-- TOC entry 3336 (class 2604 OID 16672)
+-- Name: patientvisitor visitor_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.patientvisitor ALTER COLUMN visitor_id SET DEFAULT nextval('public.patientvisitor_visitor_id_seq'::regclass);
+
+
+--
+-- TOC entry 3343 (class 2604 OID 16796)
+-- Name: roles role_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.roles ALTER COLUMN role_id SET DEFAULT nextval('public.roles_role_id_seq'::regclass);
+
+
+--
+-- TOC entry 3341 (class 2604 OID 16737)
+-- Name: securityaction action_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityaction ALTER COLUMN action_id SET DEFAULT nextval('public.securityaction_action_id_seq'::regclass);
+
+
+--
+-- TOC entry 3342 (class 2604 OID 16749)
+-- Name: securityincident incident_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityincident ALTER COLUMN incident_id SET DEFAULT nextval('public.securityincident_incident_id_seq'::regclass);
+
+
+--
+-- TOC entry 3335 (class 2604 OID 16658)
+-- Name: staff staff_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.staff ALTER COLUMN staff_id SET DEFAULT nextval('public.staff_staff_id_seq'::regclass);
+
+
+--
+-- TOC entry 3340 (class 2604 OID 16730)
+-- Name: threatlevel threatlevel_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.threatlevel ALTER COLUMN threatlevel_id SET DEFAULT nextval('public.threatlevel_threatlevel_id_seq'::regclass);
+
+
+--
+-- TOC entry 3534 (class 0 OID 16703)
+-- Dependencies: 223
+-- Data for Name: accesslog; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.accesslog (log_id, doctor_id, card_id, access_time, access_type) FROM stdin;
+3	5	2	2025-06-20 02:42:37.085	view
+4	8	2	2025-06-20 02:43:10.433	view
+5	8	2	2025-06-20 04:38:43.163	view
+6	5	2	2025-06-20 04:43:51.2	view
+\.
+
+
+--
+-- TOC entry 3544 (class 0 OID 16777)
+-- Dependencies: 233
+-- Data for Name: associationstaff; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.associationstaff (event_id, staff_id) FROM stdin;
+\.
+
+
+--
+-- TOC entry 3543 (class 0 OID 16762)
+-- Dependencies: 232
+-- Data for Name: associationvisitors; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.associationvisitors (event_id, visitor_id) FROM stdin;
+\.
+
+
+--
+-- TOC entry 3532 (class 0 OID 16687)
+-- Dependencies: 221
+-- Data for Name: doctorpatient; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.doctorpatient (doctor_id, patient_id) FROM stdin;
+8	2
+\.
+
+
+--
+-- TOC entry 3531 (class 0 OID 16676)
+-- Dependencies: 220
+-- Data for Name: medicalcard; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.medicalcard (card_id, patient_id, diagnosis, treatment_plan, created_at, updated_at) FROM stdin;
+2	2	Gleb	Shudro	2025-06-19 19:42:30.695641	2025-06-19 19:42:30.695646
+\.
+
+
+--
+-- TOC entry 3536 (class 0 OID 16720)
+-- Dependencies: 225
+-- Data for Name: medicalevent; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.medicalevent (event_id, name, date_start, date_end, description, location) FROM stdin;
+\.
+
+
+--
+-- TOC entry 3529 (class 0 OID 16669)
+-- Dependencies: 218
+-- Data for Name: patientvisitor; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.patientvisitor (visitor_id, full_name, phone_number, is_patient, date_registration) FROM stdin;
+2	Глеб Перри Утконосович	88005553535	t	2025-06-20 02:39:24.035
+8	Messi Leo Ronaldo	21423424	t	2025-06-20 00:00:00
+\.
+
+
+--
+-- TOC entry 3546 (class 0 OID 16793)
+-- Dependencies: 235
+-- Data for Name: roles; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.roles (role_id, name) FROM stdin;
+2	doctor
+1	admin
+3	patient
+\.
+
+
+--
+-- TOC entry 3540 (class 0 OID 16734)
+-- Dependencies: 229
+-- Data for Name: securityaction; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.securityaction (action_id, threatlevel_id, protocol) FROM stdin;
+\.
+
+
+--
+-- TOC entry 3542 (class 0 OID 16746)
+-- Dependencies: 231
+-- Data for Name: securityincident; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.securityincident (incident_id, event_id, description, threatlevel_id, timestamp_occurred, status, timestamp_resolved) FROM stdin;
+\.
+
+
+--
+-- TOC entry 3527 (class 0 OID 16655)
+-- Dependencies: 216
+-- Data for Name: staff; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.staff (staff_id, first_name, middle_name, last_name, phone_number, login, password, role_id) FROM stdin;
+5	Иван	Петрович	Сидоров	1234567890	ivan123	$2b$12$EWx.Ocm87.sOBV8C8FkPCOZajDj93m52znLBewzuPriy2E/d97n6O	1
+1	Сергей	Иванович	Смирнов	1234567890	serg123	hashed_password	2
+8	Сергей	Иванович	Пропер	89134567887	proper	$2b$12$OqHczj8bOvSA5y3doWnuuObMh7ytSUgQFjyY9CNRXcg7Re/NmyKPy	2
+9	Дональд	Трампович	Трамп	18005667823	trump	$2b$12$kIh5u8gqXQoiKOJiLfM6nOyT3/CpHNKqDWindhj61XjWS1uOoWQrK	3
+10	Екатерина	Трамповна	Мизулина	8148826784	mizulina	$2b$12$U7o4Os2TGPpWKhHWmXqKZeUsRr3gpUIoGK20vmDAN/QqkMutAGlnS	3
+11	Екатерина	Трамповна	Мизулина	8148826784	mizmiz	$2b$12$qyHz19KjzOxFLAOZcSQvl.iQ2Bbw9yBfdT3iqzcogQt5at3pYQHse	3
+12	Leo	Ronaldo	Messi	21423424	messi	$2b$12$DFDLWP8laJjXt0G/cl3G4.syPm1/mpfEaFvJO4oTbbqzRI/g1O3lu	3
+\.
+
+
+--
+-- TOC entry 3538 (class 0 OID 16727)
+-- Dependencies: 227
+-- Data for Name: threatlevel; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.threatlevel (threatlevel_id, threat_level, description) FROM stdin;
+\.
+
+
+--
+-- TOC entry 3561 (class 0 OID 0)
+-- Dependencies: 222
+-- Name: accesslog_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.accesslog_log_id_seq', 6, true);
+
+
+--
+-- TOC entry 3562 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: medicalcard_card_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.medicalcard_card_id_seq', 2, true);
+
+
+--
+-- TOC entry 3563 (class 0 OID 0)
+-- Dependencies: 224
+-- Name: medicalevent_event_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.medicalevent_event_id_seq', 1, false);
+
+
+--
+-- TOC entry 3564 (class 0 OID 0)
+-- Dependencies: 217
+-- Name: patientvisitor_visitor_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.patientvisitor_visitor_id_seq', 8, true);
+
+
+--
+-- TOC entry 3565 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: roles_role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.roles_role_id_seq', 3, true);
+
+
+--
+-- TOC entry 3566 (class 0 OID 0)
+-- Dependencies: 228
+-- Name: securityaction_action_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.securityaction_action_id_seq', 1, false);
+
+
+--
+-- TOC entry 3567 (class 0 OID 0)
+-- Dependencies: 230
+-- Name: securityincident_incident_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.securityincident_incident_id_seq', 1, false);
+
+
+--
+-- TOC entry 3568 (class 0 OID 0)
+-- Dependencies: 215
+-- Name: staff_staff_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.staff_staff_id_seq', 12, true);
+
+
+--
+-- TOC entry 3569 (class 0 OID 0)
+-- Dependencies: 226
+-- Name: threatlevel_threatlevel_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.threatlevel_threatlevel_id_seq', 1, false);
+
+
+--
+-- TOC entry 3355 (class 2606 OID 16708)
+-- Name: accesslog accesslog_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.accesslog
+    ADD CONSTRAINT accesslog_pkey PRIMARY KEY (log_id);
+
+
+--
+-- TOC entry 3367 (class 2606 OID 16781)
+-- Name: associationstaff associationstaff_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.associationstaff
+    ADD CONSTRAINT associationstaff_pkey PRIMARY KEY (event_id, staff_id);
+
+
+--
+-- TOC entry 3365 (class 2606 OID 16766)
+-- Name: associationvisitors associationvisitors_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.associationvisitors
+    ADD CONSTRAINT associationvisitors_pkey PRIMARY KEY (event_id, visitor_id);
+
+
+--
+-- TOC entry 3353 (class 2606 OID 16691)
+-- Name: doctorpatient doctorpatient_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.doctorpatient
+    ADD CONSTRAINT doctorpatient_pkey PRIMARY KEY (doctor_id, patient_id);
+
+
+--
+-- TOC entry 3351 (class 2606 OID 16681)
+-- Name: medicalcard medicalcard_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.medicalcard
+    ADD CONSTRAINT medicalcard_pkey PRIMARY KEY (card_id);
+
+
+--
+-- TOC entry 3357 (class 2606 OID 16725)
+-- Name: medicalevent medicalevent_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.medicalevent
+    ADD CONSTRAINT medicalevent_pkey PRIMARY KEY (event_id);
+
+
+--
+-- TOC entry 3349 (class 2606 OID 16674)
+-- Name: patientvisitor patientvisitor_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.patientvisitor
+    ADD CONSTRAINT patientvisitor_pkey PRIMARY KEY (visitor_id);
+
+
+--
+-- TOC entry 3370 (class 2606 OID 16798)
+-- Name: roles roles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.roles
+    ADD CONSTRAINT roles_pkey PRIMARY KEY (role_id);
+
+
+--
+-- TOC entry 3361 (class 2606 OID 16739)
+-- Name: securityaction securityaction_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityaction
+    ADD CONSTRAINT securityaction_pkey PRIMARY KEY (action_id);
+
+
+--
+-- TOC entry 3363 (class 2606 OID 16751)
+-- Name: securityincident securityincident_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityincident
+    ADD CONSTRAINT securityincident_pkey PRIMARY KEY (incident_id);
+
+
+--
+-- TOC entry 3345 (class 2606 OID 16662)
+-- Name: staff staff_login_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.staff
+    ADD CONSTRAINT staff_login_key UNIQUE (login);
+
+
+--
+-- TOC entry 3347 (class 2606 OID 16660)
+-- Name: staff staff_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.staff
+    ADD CONSTRAINT staff_pkey PRIMARY KEY (staff_id);
+
+
+--
+-- TOC entry 3359 (class 2606 OID 16732)
+-- Name: threatlevel threatlevel_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.threatlevel
+    ADD CONSTRAINT threatlevel_pkey PRIMARY KEY (threatlevel_id);
+
+
+--
+-- TOC entry 3368 (class 1259 OID 16799)
+-- Name: ix_roles_role_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX ix_roles_role_id ON public.roles USING btree (role_id);
+
+
+--
+-- TOC entry 3374 (class 2606 OID 16714)
+-- Name: accesslog accesslog_card_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.accesslog
+    ADD CONSTRAINT accesslog_card_id_fkey FOREIGN KEY (card_id) REFERENCES public.medicalcard(card_id);
+
+
+--
+-- TOC entry 3375 (class 2606 OID 16709)
+-- Name: accesslog accesslog_doctor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.accesslog
+    ADD CONSTRAINT accesslog_doctor_id_fkey FOREIGN KEY (doctor_id) REFERENCES public.staff(staff_id);
+
+
+--
+-- TOC entry 3381 (class 2606 OID 16782)
+-- Name: associationstaff associationstaff_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.associationstaff
+    ADD CONSTRAINT associationstaff_event_id_fkey FOREIGN KEY (event_id) REFERENCES public.medicalevent(event_id);
+
+
+--
+-- TOC entry 3382 (class 2606 OID 16787)
+-- Name: associationstaff associationstaff_staff_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.associationstaff
+    ADD CONSTRAINT associationstaff_staff_id_fkey FOREIGN KEY (staff_id) REFERENCES public.staff(staff_id);
+
+
+--
+-- TOC entry 3379 (class 2606 OID 16767)
+-- Name: associationvisitors associationvisitors_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.associationvisitors
+    ADD CONSTRAINT associationvisitors_event_id_fkey FOREIGN KEY (event_id) REFERENCES public.medicalevent(event_id);
+
+
+--
+-- TOC entry 3380 (class 2606 OID 16772)
+-- Name: associationvisitors associationvisitors_visitor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.associationvisitors
+    ADD CONSTRAINT associationvisitors_visitor_id_fkey FOREIGN KEY (visitor_id) REFERENCES public.patientvisitor(visitor_id);
+
+
+--
+-- TOC entry 3372 (class 2606 OID 16692)
+-- Name: doctorpatient doctorpatient_doctor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.doctorpatient
+    ADD CONSTRAINT doctorpatient_doctor_id_fkey FOREIGN KEY (doctor_id) REFERENCES public.staff(staff_id);
+
+
+--
+-- TOC entry 3373 (class 2606 OID 16697)
+-- Name: doctorpatient doctorpatient_patient_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.doctorpatient
+    ADD CONSTRAINT doctorpatient_patient_id_fkey FOREIGN KEY (patient_id) REFERENCES public.patientvisitor(visitor_id);
+
+
+--
+-- TOC entry 3371 (class 2606 OID 16682)
+-- Name: medicalcard medicalcard_patient_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.medicalcard
+    ADD CONSTRAINT medicalcard_patient_id_fkey FOREIGN KEY (patient_id) REFERENCES public.patientvisitor(visitor_id);
+
+
+--
+-- TOC entry 3376 (class 2606 OID 16740)
+-- Name: securityaction securityaction_threatlevel_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityaction
+    ADD CONSTRAINT securityaction_threatlevel_id_fkey FOREIGN KEY (threatlevel_id) REFERENCES public.threatlevel(threatlevel_id);
+
+
+--
+-- TOC entry 3377 (class 2606 OID 16752)
+-- Name: securityincident securityincident_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityincident
+    ADD CONSTRAINT securityincident_event_id_fkey FOREIGN KEY (event_id) REFERENCES public.medicalevent(event_id);
+
+
+--
+-- TOC entry 3378 (class 2606 OID 16757)
+-- Name: securityincident securityincident_threatlevel_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.securityincident
+    ADD CONSTRAINT securityincident_threatlevel_id_fkey FOREIGN KEY (threatlevel_id) REFERENCES public.threatlevel(threatlevel_id);
+
+
+-- Completed on 2025-06-20 04:54:24 +07
+
+--
+-- PostgreSQL database dump complete
+--
+
